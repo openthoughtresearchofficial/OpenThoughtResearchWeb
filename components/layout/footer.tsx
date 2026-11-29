@@ -4,7 +4,7 @@ import { Github } from 'lucide-react'
 const footerLinks = [
   { name: 'Research', href: '/research' },
   { name: 'Objective Ontology', href: '/objective-ontology' },
-  { name: 'Project Research', href: '/projectresearch' },
+  { name: 'Models', href: '/models' },
   { name: 'Vision', href: '/vision' },
   { name: 'About', href: '/about' },
 ]

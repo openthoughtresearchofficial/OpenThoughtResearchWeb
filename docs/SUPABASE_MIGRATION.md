@@ -46,7 +46,7 @@ CREATE POLICY "Allow public read access on projects"
 | `title` | `text` | - | Project title |
 | `description` | `text` | - | High-level summary of the investigation |
 | `focus` | `text[]` | `'{}'` | Array of key research focus tracks |
-| `category` | `text` | `'Foundations of Thought'` | Research domain (`Objective Ontology`, `Foundations of Thought`, `Scientific Discovery`) |
+| `category` | `text` | `'Models'` | Research track (`Models`, `Future Perspectives`) |
 | `status` | `text` | `'Active Investigation'` | Progress state (`Active Investigation`, `Conceptual Formulation`, `Pre-Research`) |
 | `research_question` | `text` | `NULL` | Primary question guiding the research |
 | `conceptual_motivation` | `text` | `NULL` | Why this investigation is essential to the study of intelligence |

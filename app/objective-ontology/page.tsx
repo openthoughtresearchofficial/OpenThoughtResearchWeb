@@ -10,36 +10,48 @@ export const metadata: Metadata = {
     'A foundational inquiry into what objectives are, how they exist, how they are structured, and how they relate to the systems and realities in which they occur.',
 }
 
-const formalApproaches = [
+const philosophicalFoundations = [
   {
-    label: 'Illustrative Formulation',
-    title: 'Set-Theoretic & Relational Structures',
-    description:
-      'Objectives investigated as structured tuples over state spaces, constraint subsets, and admissible regions rather than single scalar real numbers. Modeling state spaces S, hard constraint subsets C ⊆ S, teleological target regions T ⊆ S, and admissible relational transitions.',
+    title: 'Philosophical Foundations of Objectives',
+    tag: 'The Nature, Meaning & Ontology of Objectives',
+    paragraphs: [
+      'Investigating what constitutes an objective, how objectives acquire meaning, and whether they can be distinguished from preferences, intentions, instructions, and desired outcomes.',
+      'Exploring the relationship between instrumental and intrinsic objectives, the distinction between means and ends, and the philosophical implications of representing complex human values within artificial systems.',
+    ],
   },
   {
-    label: 'Candidate Model',
-    title: 'Directed Acyclic Graphs & Partial Orders',
-    description:
-      'Representing compound objectives via DAGs and partially ordered sets (O, ⪯), formalizing prerequisite dependencies, non-interfering sub-goals, and multi-dimensional preference topologies that do not require an arbitrary scalar utility function.',
+    title: 'Relational Ethics & Value Structures',
+    tag: 'Moral Philosophy, Relational Ethics & Value Pluralism',
+    paragraphs: [
+      'Examining objectives through relationships between agents, affected entities, competing interests, and moral considerations rather than treating ethical value as an isolated numerical quantity.',
+      'Drawing upon deontological ethics, consequentialism, virtue ethics, and value pluralism to investigate conflicting obligations, moral trade-offs, contextual responsibilities, and the limitations of universal preference rankings.',
+    ],
   },
   {
-    label: 'Illustrative Model',
-    title: 'Dynamical Systems & State Trajectories',
-    description:
-      'Examining objective persistence and transformation through phase-space trajectories, attractor basins, and stability manifolds under non-stationary environmental feedback and temporal shifts.',
+    title: 'Ethical Constraints & Non-Negotiable Boundaries',
+    tag: 'Deontological Principles, Rights-Based Ethics & Normative Constraints',
+    paragraphs: [
+      'Investigating whether certain ethical requirements should operate as boundaries on intelligent behaviour rather than preferences that can be traded against other objectives.',
+      'Exploring concepts such as human autonomy, dignity, consent, fairness, accountability, and non-maleficence as candidate normative constraints. The research examines how such principles can be distinguished from optimizable outcomes and translated into formally assessable requirements.',
+    ],
   },
   {
-    label: 'Proposed Framework',
-    title: 'Constraint Invariants & Boundary Certificates',
-    description:
-      'Formulating non-negotiable safety, ethical, and physical boundaries as strict invariant sets {s ∈ S | g_k(s) ≤ 0} with barrier certificates, ensuring inviolable limits are preserved prior to optimizing any aspirational target.',
+    title: 'AI Safety, Invariants & Objective Preservation',
+    tag: 'AI Alignment, Control Theory & Safety-Critical Systems',
+    paragraphs: [
+      'Examining how intelligent systems can preserve essential safety conditions while adapting to changing environments, instructions, and objectives.',
+      'Investigating specification integrity, constraint violations, objective drift, reward misspecification, unintended optimization, and the preservation of safety boundaries throughout decision-making.',
+      'The central concern is whether an intelligent system can pursue changing goals without compromising the conditions under which its behaviour remains acceptable.',
+    ],
   },
   {
-    label: 'Provisional Approach',
-    title: 'Temporal & Modal Logics',
-    description:
-      'Employing Linear Temporal Logic (LTL) and modal operators to specify satisfaction conditions over temporal horizons—formally distinguishing invariant conditions ("always maintained") from terminal milestones ("eventually reached").',
+    title: 'Temporal Responsibility & Ethical Continuity',
+    tag: 'Temporal Ethics, Responsibility & Longitudinal Alignment',
+    paragraphs: [
+      'Investigating how ethical commitments and safety requirements persist across sequences of decisions, changing circumstances, and long-term autonomous behaviour.',
+      'Distinguishing between obligations that must remain continuously satisfied, responsibilities that arise under particular conditions, and outcomes that should eventually be achieved.',
+      'The research considers whether ethical consistency can be maintained across time without preventing legitimate adaptation, reconsideration, or correction.',
+    ],
   },
 ]
 
@@ -204,55 +216,75 @@ export default function ObjectiveOntologyPage() {
           </div>
         </section>
 
-        {/* Section C: Formal Foundations */}
+        {/* Section C: Philosophical, Ethical & Safety Foundations */}
         <section className="py-28 px-8 md:px-16 lg:px-24 border-b border-gray-900 bg-gray-950/20">
           <div className="max-w-[1400px] mx-auto space-y-16">
-            <div className="max-w-3xl space-y-4">
+            <div className="max-w-4xl space-y-6">
               <div className="flex items-center gap-2 text-xs font-mono tracking-widest text-gray-400 uppercase">
-                <span>02 / Formal Foundations</span>
+                <span>02 / Philosophical, Ethical & Safety Foundations</span>
               </div>
               <h2 className="text-3xl md:text-5xl font-light tracking-tight text-white">
-                Candidate Mathematical Formalisms
+                Foundational Principles of Objective Ontology
               </h2>
-              <p className="text-base md:text-lg text-gray-400 font-light leading-relaxed">
-                The formal study of objectives investigates how objective-related concepts can be represented
-                through mathematical structures, relations, constraints, dynamics, and representations.
-                Mathematical expressions represent candidate models under theoretical scrutiny; they do not
-                establish ontology merely by being displayed.
-              </p>
+              <div className="space-y-4 text-base md:text-lg text-gray-400 font-light leading-relaxed">
+                <p>
+                  The philosophical foundations of Objective Ontology investigate the nature, meaning,
+                  legitimacy, and limitations of objectives within intelligent systems. The research examines
+                  whether objectives should be understood merely as desired outcomes or as structured
+                  commitments involving values, responsibilities, constraints, relationships, and consequences.
+                </p>
+                <p>
+                  The ethical and safety dimension explores how these commitments can be interpreted,
+                  evaluated, and preserved without assuming that optimization alone constitutes desirable
+                  intelligence.
+                </p>
+              </div>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               <div className="lg:col-span-12 divide-y divide-gray-900 border border-gray-900 bg-black/50">
-                {formalApproaches.map((item, idx) => (
+                {philosophicalFoundations.map((item, idx) => (
                   <div key={idx} className="p-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-baseline">
-                    <div className="md:col-span-3 space-y-1">
+                    <div className="md:col-span-4 space-y-2">
                       <span className="text-[10px] font-mono uppercase tracking-wider text-gray-400 border border-gray-800 px-2 py-0.5 inline-block">
-                        {item.label}
+                        {item.tag}
                       </span>
-                      <h3 className="text-lg font-light text-white pt-2">
+                      <h3 className="text-xl font-light text-white pt-2">
                         {item.title}
                       </h3>
                     </div>
-                    <div className="md:col-span-9">
-                      <p className="text-xs md:text-sm text-gray-400 font-light leading-relaxed">
-                        {item.description}
-                      </p>
+                    <div className="md:col-span-8 space-y-3">
+                      {item.paragraphs.map((p, pIdx) => (
+                        <p key={pIdx} className="text-xs md:text-sm text-gray-400 font-light leading-relaxed">
+                          {p}
+                        </p>
+                      ))}
                     </div>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="p-6 border border-gray-900 bg-black text-xs font-mono text-gray-400 max-w-4xl space-y-2">
+            <div className="p-6 md:p-8 border border-gray-900 bg-black text-xs font-mono text-gray-400 max-w-4xl space-y-4">
               <span className="text-white uppercase tracking-wider text-[11px] block">
-                Epistemic Note on Formalization
+                Epistemic Note on Philosophical and Ethical Foundations
               </span>
-              <p className="font-sans text-gray-400 leading-relaxed">
-                Candidate formalizations are evaluated by what they model, what assumptions they require, what
-                qualitative phenomena they fail to capture, and what empirical or logical evidence would be
-                required to validate or refute them. They remain illustrative formal tools rather than completed
-                scientific dogma.
+              <p className="font-sans text-gray-300 leading-relaxed text-sm">
+                These foundations represent areas of philosophical investigation and normative inquiry, not
+                universally established ethical rules or a completed theory of machine morality.
+              </p>
+              <p className="font-sans text-gray-400 leading-relaxed text-sm">
+                Open Thought Research distinguishes philosophical arguments, normative commitments, formal
+                specifications, computational implementations, and empirically validated safety mechanisms.
+              </p>
+              <p className="font-sans text-gray-400 leading-relaxed text-sm">
+                No mathematical formulation alone establishes moral legitimacy, and no optimization objective
+                should be presumed ethically justified merely because it is computationally expressible.
+              </p>
+              <p className="font-sans text-gray-400 leading-relaxed text-sm">
+                The broader investigation is to understand how intelligent systems can represent objectives
+                while remaining attentive to their meaning, ethical implications, limitations, and
+                consequences.
               </p>
             </div>
           </div>
@@ -309,10 +341,10 @@ export default function ObjectiveOntologyPage() {
               </p>
               <div className="pt-2">
                 <Link
-                  href="/projectresearch"
+                  href="/models"
                   className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-white border-b border-white pb-1 hover:text-gray-300 hover:border-gray-300 transition-colors"
                 >
-                  View Related Project Research
+                  View Related Models & Research
                   <ArrowUpRight className="w-4 h-4" />
                 </Link>
               </div>

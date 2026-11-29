@@ -37,6 +37,12 @@ export default function NotFound() {
                 Research
               </Link>
               <Link
+                href="/models"
+                className="text-sm font-light tracking-wider text-gray-400 hover:text-white transition-colors border-b border-gray-800 hover:border-white pb-1"
+              >
+                Models
+              </Link>
+              <Link
                 href="/about"
                 className="text-sm font-light tracking-wider text-gray-400 hover:text-white transition-colors border-b border-gray-800 hover:border-white pb-1"
               >

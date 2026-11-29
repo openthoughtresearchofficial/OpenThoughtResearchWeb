@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { supabase } from '@/lib/supabase'
-import { ChevronDown, ChevronUp, Filter } from 'lucide-react'
+import { ChevronDown, ChevronUp, Filter, ArrowUpRight } from 'lucide-react'
 
 export type Project = {
   id: string
@@ -16,11 +16,32 @@ export type Project = {
   conceptual_motivation?: string
   methodological_direction?: string
   open_problems?: string
+  url?: string
   created_at?: string
 }
 
 interface RealtimeProjectsProps {
   initialProjects: Project[]
+}
+
+export function normalizeCategory(category?: string, id?: string): string {
+  if (id === 'mathtok' || id === 'mathtoken') {
+    return 'Models'
+  }
+  if (id === 'math-ethics' || id === 'transformer-tem') {
+    return 'Future Perspectives'
+  }
+  if (category) {
+    const lower = category.toLowerCase()
+    if (lower.includes('future') || lower.includes('perspective') || lower.includes('process')) {
+      return 'Future Perspectives'
+    }
+    if (lower.includes('model') || lower.includes('mathtok')) {
+      return 'Models'
+    }
+    return category
+  }
+  return 'Models'
 }
 
 export function RealtimeProjects({ initialProjects }: RealtimeProjectsProps) {
@@ -78,12 +99,21 @@ export function RealtimeProjects({ initialProjects }: RealtimeProjectsProps) {
     }
   }, [])
 
-  // Categories extracted from projects
-  const categories = ['All', ...Array.from(new Set(projects.map(p => p.category).filter(Boolean) as string[]))]
+  // Categories extracted from projects with standardized order: All -> Models -> Future Perspectives
+  const preferredOrder = ['All', 'Models', 'Future Perspectives']
+  const projectCategories = Array.from(
+    new Set(projects.map((p) => normalizeCategory(p.category, p.id)).filter(Boolean) as string[])
+  )
+
+  const categories = [
+    'All',
+    ...preferredOrder.filter((c) => c !== 'All' && projectCategories.includes(c)),
+    ...projectCategories.filter((c) => !preferredOrder.includes(c)),
+  ]
 
   const filteredProjects = selectedCategory === 'All'
     ? projects
-    : projects.filter(p => p.category === selectedCategory)
+    : projects.filter((p) => normalizeCategory(p.category, p.id) === selectedCategory)
 
   const toggleExpand = (id: string) => {
     setExpandedProjectId(prev => prev === id ? null : id)
@@ -96,7 +126,7 @@ export function RealtimeProjects({ initialProjects }: RealtimeProjectsProps) {
         <div className="flex flex-wrap items-center gap-3 border-b border-gray-900 pb-8">
           <div className="flex items-center gap-2 text-xs font-mono text-gray-400 mr-2 uppercase">
             <Filter className="w-3.5 h-3.5" />
-            Domain Filter:
+            Filter:
           </div>
           {categories.map((cat) => (
             <button
@@ -118,6 +148,7 @@ export function RealtimeProjects({ initialProjects }: RealtimeProjectsProps) {
       <div className="space-y-24">
         {filteredProjects.map((area) => {
           const isExpanded = expandedProjectId === area.id
+          const currentCategory = normalizeCategory(area.category, area.id)
           const hasExtendedDetails = Boolean(
             area.research_question ||
             area.conceptual_motivation ||
@@ -135,9 +166,9 @@ export function RealtimeProjects({ initialProjects }: RealtimeProjectsProps) {
                 <div className="text-6xl md:text-7xl font-light text-gray-400 sticky top-32">
                   {area.number}
                 </div>
-                {area.category && (
+                {currentCategory && (
                   <div className="text-[11px] font-mono tracking-wider text-gray-400 uppercase pt-2">
-                    {area.category}
+                    {currentCategory}
                   </div>
                 )}
                 {area.status && (
@@ -156,9 +187,21 @@ export function RealtimeProjects({ initialProjects }: RealtimeProjectsProps) {
                   {area.description}
                 </p>
 
-                {/* Extended Details Drawer */}
-                {hasExtendedDetails && (
-                  <div className="pt-4">
+                {/* Actions / Links */}
+                <div className="flex flex-wrap items-center gap-4 pt-2">
+                  {area.url && (
+                    <a
+                      href={area.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-xs font-mono text-white hover:text-black hover:bg-white transition-all border border-gray-700 px-3.5 py-1.5"
+                    >
+                      <span>GitHub Repository</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  )}
+
+                  {hasExtendedDetails && (
                     <button
                       onClick={() => toggleExpand(area.id)}
                       className="inline-flex items-center gap-2 text-xs font-mono text-gray-400 hover:text-white border-b border-gray-800 hover:border-white pb-1 transition-colors"
@@ -175,52 +218,53 @@ export function RealtimeProjects({ initialProjects }: RealtimeProjectsProps) {
                         </>
                       )}
                     </button>
+                  )}
+                </div>
 
-                    {isExpanded && (
-                      <div className="mt-6 p-6 border border-gray-800 bg-gray-950/70 space-y-6 text-sm">
-                        {area.research_question && (
-                          <div className="space-y-1">
-                            <span className="text-[11px] font-mono text-gray-400 uppercase tracking-wider">
-                              Core Research Question
-                            </span>
-                            <p className="text-gray-200 font-light italic">
-                              &ldquo;{area.research_question}&rdquo;
-                            </p>
-                          </div>
-                        )}
+                {/* Extended Details Drawer */}
+                {hasExtendedDetails && isExpanded && (
+                  <div className="mt-6 p-6 border border-gray-800 bg-gray-950/70 space-y-6 text-sm">
+                    {area.research_question && (
+                      <div className="space-y-1">
+                        <span className="text-[11px] font-mono text-gray-400 uppercase tracking-wider">
+                          Core Research Question
+                        </span>
+                        <p className="text-gray-200 font-light italic">
+                          &ldquo;{area.research_question}&rdquo;
+                        </p>
+                      </div>
+                    )}
 
-                        {area.conceptual_motivation && (
-                          <div className="space-y-1">
-                            <span className="text-[11px] font-mono text-gray-400 uppercase tracking-wider">
-                              Conceptual Motivation
-                            </span>
-                            <p className="text-gray-400 font-light leading-relaxed">
-                              {area.conceptual_motivation}
-                            </p>
-                          </div>
-                        )}
+                    {area.conceptual_motivation && (
+                      <div className="space-y-1">
+                        <span className="text-[11px] font-mono text-gray-400 uppercase tracking-wider">
+                          Conceptual Motivation
+                        </span>
+                        <p className="text-gray-400 font-light leading-relaxed">
+                          {area.conceptual_motivation}
+                        </p>
+                      </div>
+                    )}
 
-                        {area.methodological_direction && (
-                          <div className="space-y-1">
-                            <span className="text-[11px] font-mono text-gray-400 uppercase tracking-wider">
-                              Methodological Direction
-                            </span>
-                            <p className="text-gray-400 font-light leading-relaxed">
-                              {area.methodological_direction}
-                            </p>
-                          </div>
-                        )}
+                    {area.methodological_direction && (
+                      <div className="space-y-1">
+                        <span className="text-[11px] font-mono text-gray-400 uppercase tracking-wider">
+                          Methodological Direction
+                        </span>
+                        <p className="text-gray-400 font-light leading-relaxed">
+                          {area.methodological_direction}
+                        </p>
+                      </div>
+                    )}
 
-                        {area.open_problems && (
-                          <div className="space-y-1">
-                            <span className="text-[11px] font-mono text-gray-400 uppercase tracking-wider">
-                              Open Problems
-                            </span>
-                            <p className="text-gray-400 font-light leading-relaxed pl-3 border-l border-gray-800">
-                              {area.open_problems}
-                            </p>
-                          </div>
-                        )}
+                    {area.open_problems && (
+                      <div className="space-y-1">
+                        <span className="text-[11px] font-mono text-gray-400 uppercase tracking-wider">
+                          Open Problems
+                        </span>
+                        <p className="text-gray-400 font-light leading-relaxed pl-3 border-l border-gray-800">
+                          {area.open_problems}
+                        </p>
                       </div>
                     )}
                   </div>

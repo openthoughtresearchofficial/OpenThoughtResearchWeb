@@ -69,7 +69,7 @@ export function EditorialHero() {
                 className="border-white text-white hover:bg-white hover:text-black px-8 h-12"
                 asChild
               >
-                <Link href="/projectresearch">Project Research</Link>
+                <Link href="/models">Models</Link>
               </Button>
             </div>
           </div>

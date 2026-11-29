@@ -24,7 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/projectresearch`,
+      url: `${baseUrl}/models`,
       lastModified: currentDate,
       changeFrequency: 'monthly',
       priority: 0.85,

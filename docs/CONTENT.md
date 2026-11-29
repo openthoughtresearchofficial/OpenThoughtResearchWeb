@@ -60,7 +60,7 @@ The global navigation header is fixed at the top with a subtle backdrop blur on 
 | :--- | :--- | :--- |
 | **Research** | `/research` | Research pillars, the 9 inquiries of Objective Ontology, and cross-disciplinary map |
 | **Objective Ontology** | `/objective-ontology` | Dedicated research suite: Topology Explorer, Formalization Workspace, Dynamics Simulator, Notebook |
-| **Project Research** | `/projectresearch` | Active and emerging research projects database (Supabase Real-time) |
+| **Models** | `/models` | Active computational models and future perspectives (MathTok, Mathematics of Ethics, Transformer Tem) |
 | **About** | `/about` | Institute mission, lead attribution, 3-level framework, philosophy, and history |
 | **Vision** | `/vision` | Institutional vision, principles, and long-term perspective |
 
@@ -82,7 +82,7 @@ The global navigation header is fixed at the top with a subtle backdrop blur on 
   > "Investigating fundamental questions, underlying structures, and unexplored possibilities across theoretical, computational, and interdisciplinary domains."
 - **Actions / Buttons**:
   - Primary: `Research` (links to `/research`)
-  - Secondary: `Project Research` (links to `/projectresearch`)
+  - Secondary: `Models` (links to `/models`)
 - **Scroll Indicator**: Minimal 1px vertical fading rule.
 
 ---
@@ -175,14 +175,15 @@ The global navigation header is fixed at the top with a subtle backdrop blur on 
 - **Subject Properties**: Explores identity, intended outcomes, components, dependencies, constraints, priorities, context, temporal change, and conflict.
 - **Epistemic Qualification**: Distinguishes proposed concepts from established findings; states that this is an evolving framework under active study rather than a completed scientific theory.
 
-### Section C — Formal Foundations
-Textual, editorial explanation of candidate formal avenues labeled by epistemic status:
-- *Set-Theoretic & Relational Structures* `[Illustrative Formulation]`
-- *Directed Acyclic Graphs & Partial Orders* `[Candidate Model]`
-- *Dynamical Systems & State Trajectories* `[Illustrative Model]`
-- *Constraint Invariants & Boundary Certificates* `[Proposed Framework]`
-- *Temporal & Modal Logics* `[Provisional Approach]`
-- Explicit reminder: Mathematical formalisms serve as candidate representations whose assumptions require critical scrutiny; equations do not establish ontology by mere display.
+### Section C — Philosophical, Ethical & Safety Foundations
+Detailed inquiry into the normative, ethical, and safety dimensions of objectives:
+- **02 / Philosophical, Ethical & Safety Foundations**: `Foundational Principles of Objective Ontology`
+- *Philosophical Foundations of Objectives* `[The Nature, Meaning & Ontology of Objectives]` — What constitutes an objective, distinguishing objectives from preferences, and the representation of complex values.
+- *Relational Ethics & Value Structures* `[Moral Philosophy, Relational Ethics & Value Pluralism]` — Examining objectives through multi-agent relationships, competing interests, and moral considerations beyond scalar metrics.
+- *Ethical Constraints & Non-Negotiable Boundaries* `[Deontological Principles, Rights-Based Ethics & Normative Constraints]` — Human autonomy, dignity, consent, fairness, and inviolable normative boundaries as strict behavioral constraints.
+- *AI Safety, Invariants & Objective Preservation* `[AI Alignment, Control Theory & Safety-Critical Systems]` — Specification integrity, objective drift, reward misspecification, and safety boundary preservation during adaptation.
+- *Temporal Responsibility & Ethical Continuity* `[Temporal Ethics, Responsibility & Longitudinal Alignment]` — Persistence of ethical commitments over extended horizons, distinguishing continuous invariants from terminal milestones.
+- **Epistemic Note**: No mathematical formulation alone establishes moral legitimacy, and no optimization objective should be presumed ethically justified merely because it is computationally expressible.
 
 ### Section D — Scope & Status
 - Details the collaborative interface with Philosophy, Mathematics, Computer Science, AI, Cognitive Science, Ethics, and Systems Research.
@@ -191,15 +192,26 @@ Textual, editorial explanation of candidate formal avenues labeled by epistemic 
 
 ---
 
-## 7. Page: Project Research (`/projectresearch`)
+## 7. Page: Models (`/models`)
 
-- **Page Title**: `Project Research — Open Thought Research`
+- **Primary Route**: `/models` (legacy route `/projectresearch` permanently redirects to `/models`)
+- **Page Title**: `Models — Open Thought Research`
 - **Lead Text**:
-  > "Our research explores the structures, mechanisms, and principles underlying intelligence. These projects represent evolving investigations into mathematical reasoning, objective-driven systems, computational architectures, and the foundations of thought."
-- **Categorization**:
-  - `Objective Ontology` (Representation formalisms, hierarchical decomposition, conflict geometry)
-  - `Foundations of Thought` (Neural reasoning, computational verification)
-  - `Scientific Discovery` (Physical modeling, molecular dynamics)
+  > "Our research develops native computational architectures and foundational reasoning systems. Featuring our active model MathTok alongside our future perspectives in Mathematics of Ethics and Transformer Tem."
+- **Categorization & Filter**:
+  - `[All]`
+  - `[Models]`
+    - **`01` MathTok: Specialized Tokenization & Symbolic Reasoning Model**
+      - Status: `Active Investigation`
+      - Repository: `https://github.com/openthoughtresearchofficial/MathTok`
+      - Focus: Native Mathematical Syntax Tokenization, Abstract Syntax Tree (AST) Embeddings, Symbolic & Algebraic Decomposition, Proof-State Autoregressive Generation, Formal Verification Loop Integration.
+  - `[Future Perspectives]`
+    - **`02` Mathematics of Ethics**
+      - Status: `In-Process` (No public repository URL)
+      - Focus: Axiomatic Ethical Formulations, Deontological Constraint Manifolds, Incommensurable Value Geometries, Formal Social Welfare & Arbitration Functors.
+    - **`03` Transformer Tem**
+      - Status: `In-Process` (No public repository URL)
+      - Focus: Temporal Event Modeling (TEM), Topological State Memory & Recurrence, Long-Horizon Relational Abstractions, Structured Latent Transition Dynamics.
 - **Supabase Realtime Architecture**: Backed by PostgreSQL with backward-compatible schema documented in `docs/SUPABASE_MIGRATION.md`.
 
 ---
@@ -226,7 +238,7 @@ Textual, editorial explanation of candidate formal avenues labeled by epistemic 
 
 ## 10. Global Footer & System Pages
 
-- **Footer Links**: `Research`, `Objective Ontology`, `Project Research`, `Vision`, `About`
+- **Footer Links**: `Research`, `Objective Ontology`, `Models`, `Vision`, `About`
 - **Official GitHub**: `https://github.com/openthoughtresearchofficial`
 - **Copyright**: `© [Current Year] Open Thought Research. Founded 2026.`
 - **404 Not Found**: Minimalist recovery navigation.

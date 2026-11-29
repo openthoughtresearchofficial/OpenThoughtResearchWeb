@@ -10,7 +10,7 @@ import { Menu, X } from 'lucide-react'
 const navigation = [
   { name: 'Research', href: '/research' },
   { name: 'Objective Ontology', href: '/objective-ontology' },
-  { name: 'Project Research', href: '/projectresearch' },
+  { name: 'Models', href: '/models' },
   { name: 'About', href: '/about' },
   { name: 'Vision', href: '/vision' },
 ]
