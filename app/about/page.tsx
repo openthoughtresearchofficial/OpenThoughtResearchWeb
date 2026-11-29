@@ -1,6 +1,7 @@
 import { Metadata } from 'next'
 import { Navigation } from '@/components/layout/navigation'
 import { Footer } from '@/components/layout/footer'
+import { Github, Linkedin } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'About — Open Thought Research',
@@ -27,9 +28,31 @@ export default function AboutPage() {
                   </div>
                 </div>
                 <div className="lg:col-span-9">
-                  <p className="text-2xl md:text-3xl font-light leading-relaxed text-gray-300">
-                    <a href="#">SURWEESH SP</a>
-                  </p>
+                  <div className="flex items-center gap-4 flex-wrap">
+                    <span className="text-2xl md:text-3xl font-light leading-relaxed text-gray-200">
+                      SURWEESH SP
+                    </span>
+                    <div className="flex items-center gap-3">
+                      <a
+                        href="https://www.linkedin.com/in/surweesh-sprabakaran-212257287/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="SURWEESH SP on LinkedIn"
+                        className="text-gray-400 hover:text-white transition-colors p-1 hover:bg-gray-900 rounded"
+                      >
+                        <Linkedin className="w-5 h-5 md:w-6 md:h-6" />
+                      </a>
+                      <a
+                        href="https://www.github.com/SurweeshSP"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="SURWEESH SP on GitHub"
+                        className="text-gray-400 hover:text-white transition-colors p-1 hover:bg-gray-900 rounded"
+                      >
+                        <Github className="w-5 h-5 md:w-6 md:h-6" />
+                      </a>
+                    </div>
+                  </div>
                 </div>
               </div>
               {/* Introduction */}

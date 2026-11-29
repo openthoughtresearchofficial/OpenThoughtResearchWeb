@@ -10,7 +10,7 @@
 | Property | Value |
 | :--- | :--- |
 | **Organization Name** | Open Thought Research |
-| **Lead** | SURWEESH SP |
+| **Lead** | SURWEESH SP ([LinkedIn](https://www.linkedin.com/in/surweesh-sprabakaran-212257287/) / [GitHub](https://www.github.com/SurweeshSP)) |
 | **Founded Year** | 2026 |
 | **Primary Tagline** | Building the Future of Thought |
 | **Secondary Tagline** | Exploring the Boundaries of Knowledge |
@@ -218,7 +218,7 @@ Detailed inquiry into the normative, ethical, and safety dimensions of objective
 
 ## 8. Page: About (`/about`)
 
-- **Lead Attribution**: SURWEESH SP
+- **Lead Attribution**: SURWEESH SP ([LinkedIn](https://www.linkedin.com/in/surweesh-sprabakaran-212257287/) / [GitHub](https://www.github.com/SurweeshSP))
 - **Founded**: 2026
 - **Positioning**: Independent, research-first organization developing foundational ideas, formal frameworks, theoretical models, and computational investigations.
 - **Three Levels of Inquiry**: Foundational Inquiry, Formal Development, Disciplinary Applications.
