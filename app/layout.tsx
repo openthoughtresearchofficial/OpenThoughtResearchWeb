@@ -16,6 +16,7 @@ const mono = Inter({
 import { ThemeProvider } from '@/components/theme-provider'
 import { Toaster } from '@/components/ui/toaster'
 import { SmoothScroll } from '@/components/smooth-scroll'
+import { SiteLoader } from '@/components/site-loader'
 
 export const metadata: Metadata = {
   title: 'Open Thought Research — Building the Future of Thought',
@@ -73,6 +74,7 @@ export default function RootLayout({
           enableSystem={false}
           disableTransitionOnChange
         >
+          <SiteLoader />
           <SmoothScroll />
           {children}
           <Toaster />
