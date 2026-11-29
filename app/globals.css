@@ -1,6 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Share+Tech+Mono&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer utilities {
+  .font-cyberpunk {
+    font-family: 'Orbitron', 'Share Tech Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+@keyframes cyber-glitch {
+  0%, 100% {
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.9), -1px 0 #00f0ff, 1px 0 #ff003c;
+    transform: translate(0, 0);
+  }
+  15% {
+    text-shadow: 0 0 14px rgba(255, 255, 255, 1), 2px -1px #00f0ff, -2px 1px #ff003c;
+    transform: translate(-1px, 0.5px);
+  }
+  30% {
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.7), -2px 1px #ff003c, 2px -1px #00f0ff;
+    transform: translate(1px, -0.5px);
+  }
+  45% {
+    text-shadow: 0 0 16px rgba(255, 255, 255, 1), 1px 1px #00f0ff, -1px -1px #ff003c;
+    transform: translate(0, 0);
+  }
+  70% {
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.8), -1.5px 0 #00f0ff, 1.5px 0 #ff003c;
+    transform: translate(-0.5px, 0.5px);
+  }
+  85% {
+    text-shadow: 0 0 18px rgba(255, 255, 255, 1), 2px 0 #ff003c, -2px 0 #00f0ff;
+    transform: translate(0.5px, -0.5px);
+  }
+}
+
+.animate-cyber-glitch {
+  animation: cyber-glitch 2s infinite steps(2, start);
+}
 
 @layer base {
   :root {
